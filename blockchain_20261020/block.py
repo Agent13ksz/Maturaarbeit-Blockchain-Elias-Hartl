@@ -36,7 +36,7 @@ class BlockBody:
 
 class BlockHeader:
     def __init__(self, previous_hash, merkle_root, timestamp=None, nonce=0, 
-                 difficulty=0, version=1):
+                 difficulty=0):
         # Unterstützt sowohl Hash-Objekte als auch bereits berechnete Hash-Strings.
         if hasattr(previous_hash, "hexdigest"):
             previous_hash = previous_hash.hexdigest()
@@ -46,7 +46,6 @@ class BlockHeader:
         self.nonce = nonce
         self.difficulty = difficulty
         self.merkle_root = merkle_root
-        self.version = version
 
     def serialize(self):
         """Nur Header-Felder werden serialisiert und damit gehasht."""
@@ -56,7 +55,6 @@ class BlockHeader:
             "nonce": self.nonce,
             "difficulty": self.difficulty,
             "merkle_root": self.merkle_root,
-            "version": self.version,
         }
         return _serialize(header).encode("utf-8")
 
