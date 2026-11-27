@@ -86,14 +86,17 @@ class Chain:
 
     def add_to_chain(self, block):
         if block.previous_hash != self.blocks[-1].hash.hexdigest():
+            print("Block abgelehnt: Ungültiger Previous Hash.")
             return False
 
         if not self.proof_of_work(block):
+            print("Block abgelehnt: Ungültiger Proof of Work, Schwierigkeitsgrad oder Merkle Root.")
             return False
 
         try:
             self._apply_transactions(self.get_balances(), block.body.transactions)
-        except ValueError:
+        except ValueError as error:
+            print(f"Block abgelehnt: {error}")
             return False
 
         self.blocks.append(block)
